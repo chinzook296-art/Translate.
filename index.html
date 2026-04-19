@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JP ↔ EN Real-time Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <span class="badge badge-jp" id="src-badge">日本語</span>
+    <span class="arrow">→</span>
+    <span class="badge badge-en" id="tgt-badge">English</span>
+    <h1>Real-time Translator</h1>
+  </div>
+
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchMode('text')" id="tab-text">✎ Text</button>
+    <button class="tab" onclick="switchMode('voice')" id="tab-voice">🎤 Voice</button>
+  </div>
+
+  <div class="dir-row">
+    <button class="dir-btn active" id="dir-ja-en" onclick="setDir('ja-en')">🇯🇵 JP → EN</button>
+    <button class="dir-btn" id="dir-en-ja" onclick="setDir('en-ja')">🇺🇸 EN → JP</button>
+  </div>
+
+  <div id="error-area"></div>
+
+  <!-- TEXT MODE -->
+  <div id="text-mode">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-label" id="input-label">Japanese input</span>
+        <button class="icon-btn" onclick="clearAll()">Clear</button>
+      </div>
+      <textarea id="main-input" placeholder="日本語を入力してください... (例: おはようございます)" oninput="onInput(this)" maxlength="500"></textarea>
+      <div class="char-row">
+        <span class="char-count" id="char-count">0 / 500</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" onclick="translateNow()">Translate →</button>
+    </div>
+  </div>
+
+  <!-- VOICE MODE -->
+  <div id="voice-mode" style="display:none;">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-label" id="voice-label">Voice input (Japanese)</span>
+      </div>
+      <div class="voice-panel">
+        <div class="voice-row">
+          <button class="mic-btn mic-idle" id="mic-btn" onclick="toggleListening()">🎤</button>
+          <div class="voice-info">
+            <div class="voice-status" id="voice-status">Tap to start listening</div>
+            <div class="voice-hint" id="voice-hint">Chrome or Edge required</div>
+            <div class="waveform" id="waveform" style="display:none;">
+              <div class="wave-bar" id="wb1" style="height:8px"></div>
+              <div class="wave-bar" id="wb2" style="height:16px"></div>
+              <div class="wave-bar" id="wb3" style="height:22px"></div>
+              <div class="wave-bar" id="wb4" style="height:10px"></div>
+              <div class="wave-bar" id="wb5" style="height:18px"></div>
+              <div class="wave-bar" id="wb6" style="height:8px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="transcript-box">
+          <div class="transcript-label">Live transcript</div>
+          <div class="interim-text" id="interim-text">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBTITLE BAR -->
+  <div class="subtitle-bar">
+    <div class="sub-header">
+      <div class="sub-label" id="sub-label">English subtitle</div>
+      <button class="sub-copy-btn" id="sub-copy-btn" onclick="copySubtitle()" style="display:none;">Copy</button>
+    </div>
+    <div class="sub-text empty" id="subtitle-text">Translation will appear here...</div>
+  </div>
+
+  <!-- HISTORY BOX -->
+  <div class="history-box">
+    <div class="history-box-header">
+      <span class="history-box-title">History</span>
+      <span class="history-count" id="history-count">0 / 20</span>
+    </div>
+    <div class="history-scroll" id="history-scroll">
+      <div class="history-empty">Орчуулга хийгдэхэд энд харагдана</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
